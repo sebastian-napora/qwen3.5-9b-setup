@@ -1,0 +1,4 @@
+[console_scripts]
+qwen-compress = server_compress:main
+qwen-litellm = server_compress:main
+qwen-server = qwen35_mlx_server:run

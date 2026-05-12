@@ -1,0 +1,15 @@
+litellm[proxy]>=1.0
+huggingface-hub>=0.30
+numpy>=1.26
+
+[dev]
+build>=1.0
+pyinstaller>=6.0
+
+[runtime]
+fastapi>=0.115
+uvicorn[standard]>=0.34
+mlx-vlm>=0.3.12
+pillow>=10.0
+requests>=2.31
+python-multipart>=0.0.9

@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen35-mlx-setup"
+version = "0.1.0"
+description = "Local MLX VLM API server for Qwen3.5-9B-MLX-4bit on Apple Silicon"
+readme = "readm.md"
+requires-python = ">=3.12"
+dependencies = [
+    "litellm[proxy]>=1.0",
+    "huggingface-hub>=0.30",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.0",
+    "pyinstaller>=6.0",
+]
+runtime = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "mlx-vlm>=0.3.12",
+    "pillow>=10.0",
+    "requests>=2.31",
+    "python-multipart>=0.0.9",
+]
+[project.scripts]
+qwen-server = "qwen35_mlx_server:run"
+qwen-litellm = "server_compress:main"
+qwen-compress = "server_compress:main"
+
+[tool.setuptools]
+package-data = { "*" = ["*.yaml", "*.yml", "*.sh", "*.md"] }
+py-modules = [
+    "qwen35_mlx_server",
+    "server_compress",
+    "qwen_mlx_memory",
+    "qwen_compress",
+    "qwen_local_rag",
+    "qwen_token_stats_server",
+    "qwen_token_tracker",
+    "request_logging",
+]
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+    "qwen35_mlx_server*",
+    "server_compress*",
+]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,44 @@
+# LiteLLM proxy configuration for Qwen3.5-9B-MLX-4bit on Apple Silicon.
+#
+# Architecture:
+#   Client -> LiteLLM (11111) -> MLX VLM backend (11112)
+
+model_list:
+  - model_name: qwen3.5-9b-mlx-4bit
+    litellm_params:
+      model: openai/mlx-community/Qwen3.5-9B-MLX-4bit
+      api_base: http://127.0.0.1:11112/v1
+      api_key: none
+      max_tokens: 4096
+      temperature: 0.7
+      top_p: 0.8
+    model_info:
+      supports_vision: true
+      supports_function_calling: true
+      supports_tool_choice: true
+
+  - model_name: qwen35mlx
+    litellm_params:
+      model: openai/mlx-community/Qwen3.5-9B-MLX-4bit
+      api_base: http://127.0.0.1:11112/v1
+      api_key: none
+      max_tokens: 4096
+      temperature: 0.7
+      top_p: 0.8
+    model_info:
+      supports_vision: true
+      supports_function_calling: true
+      supports_tool_choice: true
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 600
+  set_verbose: false
+  system_prompt: |
+    You are a helpful, concise coding assistant.
+    Match response length to the request: trivial questions get trivial answers.
+    Do not repeat reasoning or restart from scratch.
+    Stop as soon as the task is done.
+
+general_settings:
+  completion_model: "qwen3.5-9b-mlx-4bit"

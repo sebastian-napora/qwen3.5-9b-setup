@@ -1,0 +1,4 @@
+include *.md
+include *.yaml
+include *.yml
+include *.sh
